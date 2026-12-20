@@ -1,0 +1,20 @@
+import random
+
+COLORS = ["red", "blue", "green", "gold"]
+
+
+def new_round():
+    target = random.choice(COLORS)
+    board = [random.choice(COLORS)
+             for _ in range(9)]
+    i = random.randrange(9)
+    board[i] = target
+    return target, board
+
+
+def tap(color, target, state):
+    if color == target:
+        state["score"] += 1
+    else:
+        state["lives"] -= 1
+    return state["lives"] > 0
